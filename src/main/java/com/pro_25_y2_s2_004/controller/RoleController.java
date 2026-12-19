@@ -1,13 +1,20 @@
 package com.pro_25_y2_s2_004.controller;
 
+import java.util.List;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.pro_25_y2_s2_004.entity.RoleEntity;
 import com.pro_25_y2_s2_004.service.RoleService;
+
+
 
 
 @RestController
@@ -23,8 +30,8 @@ public class RoleController {
         this.roleService = roleService;
     }
 
-    @GetMapping()
-    public String getAllRoles() {
+    @GetMapping("/all")
+    public List<RoleEntity> getAllRoles() {
         // Implementation for retrieving all roles
         return roleService.getAllRoles();
     }
@@ -35,6 +42,25 @@ public class RoleController {
         
         return roleService.create(entity);
     }
+
+    @GetMapping("{id}")
+    public RoleEntity getMethodName(@PathVariable int id) {
+        return roleService.getById(id);
+    }
+
+    @PutMapping("/{id}")
+    public RoleEntity updateRole(@PathVariable int id, @RequestBody RoleEntity entity) {
+        //TODO: process PUT request
+        
+        return roleService.update(id, entity);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteRole(@PathVariable int id) {
+        roleService.delete(id); 
+    }
+    
+
     
 
 
